@@ -1,0 +1,54 @@
+{
+  "name": "reviews-book-backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Book reviews backend built with Strapi",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "seed:legacy": "node scripts/seed-legacy.cjs",
+    "typecheck": "tsc --noEmit",
+    "test:integration": "node tests/api.integration.cjs"
+  },
+  "dependencies": {
+    "@strapi/database": "5.61.1",
+    "@strapi/plugin-cloud": "5.61.1",
+    "@strapi/plugin-users-permissions": "5.61.1",
+    "@strapi/strapi": "5.61.1",
+    "mysql2": "3.20.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.3",
+    "sharp": "0.35.5",
+    "styled-components": "^6.0.0",
+    "@strapi/utils": "5.61.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "typescript": "^5"
+  },
+  "overrides": {
+    "@strapi/admin": "5.61.1",
+    "@vitejs/plugin-react-swc": {
+      "@swc/core": "npm:@swc/wasm@1.16.22"
+    },
+    "@strapi/utils": "5.61.1"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=10"
+  },
+  "strapi": {
+    "uuid": "93b096f5-c948-4956-9315-ececc1966b56",
+    "installId": "7b043b984c0a219c36f1ae4a4885da80bef0f6a71b1547bca3b831ecde981f8a"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "book_types",
+  "info": {
+    "singularName": "book-type",
+    "pluralName": "book-types",
+    "displayName": "Book Type"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "type": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 255
+    },
+    "legacyId": {
+      "type": "integer",
+      "unique": true,
+      "private": true,
+      "min": 1
+    },
+    "books": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::book.book",
+      "mappedBy": "bookType"
+    }
+  }
+}

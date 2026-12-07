@@ -1,0 +1,59 @@
+{
+  "kind": "collectionType",
+  "collectionName": "books",
+  "info": {
+    "singularName": "book",
+    "pluralName": "books",
+    "displayName": "Book"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 255
+    },
+    "description": {
+      "type": "text",
+      "maxLength": 500
+    },
+    "price": {
+      "type": "decimal",
+      "required": true,
+      "min": 0,
+      "max": 9999.99
+    },
+    "image": {
+      "type": "string",
+      "maxLength": 2048
+    },
+    "cover": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "legacyId": {
+      "type": "integer",
+      "unique": true,
+      "private": true,
+      "min": 1
+    },
+    "bookType": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::book-type.book-type",
+      "inversedBy": "books",
+      "required": true
+    },
+    "reviews": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::review.review",
+      "mappedBy": "book"
+    }
+  }
+}
