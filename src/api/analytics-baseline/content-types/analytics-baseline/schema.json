@@ -1,0 +1,32 @@
+{
+  "kind": "collectionType",
+  "collectionName": "analytics_baselines",
+  "info": {
+    "singularName": "analytics-baseline",
+    "pluralName": "analytics-baselines",
+    "displayName": "Analytics Starting Totals"
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": {
+    "content-manager": { "visible": false },
+    "content-type-builder": { "visible": false }
+  },
+  "indexes": [
+    {
+      "name": "analytics_baselines_seed_unique",
+      "columns": ["seed_key"],
+      "type": "unique"
+    }
+  ],
+  "attributes": {
+    "seedKey": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 64
+    },
+    "visitors": { "type": "integer", "required": true, "min": 0 },
+    "sessions": { "type": "integer", "required": true, "min": 0 },
+    "pageviews": { "type": "integer", "required": true, "min": 0 }
+  }
+}

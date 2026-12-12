@@ -5,6 +5,7 @@ export async function configureAccess(strapi: Core.Strapi) {
     const roles = strapi.db.query('plugin::users-permissions.role');
     const permissions = strapi.db.query('plugin::users-permissions.permission');
     const publicActions = [
+        'api::analytics-event.analytics.collect', 'api::analytics-event.analytics.public',
         'api::book.book.find', 'api::book.book.findOne', 'api::book.book.statistics',
         'api::book-type.book-type.find', 'api::book-type.book-type.findOne',
         'api::review.review.find', 'api::review.review.findOne',
@@ -18,6 +19,7 @@ export async function configureAccess(strapi: Core.Strapi) {
         'plugin::users-permissions.auth.logout',
     ];
     const adminActions = [...memberActions,
+        'api::analytics-event.analytics.summary',
         ...['book', 'book-type'].flatMap((type) => ['create', 'update', 'delete'].map((action) => `api::${type}.${type}.${action}`)),
         'plugin::upload.content-api.upload', 'plugin::upload.content-api.find',
         'plugin::upload.content-api.findOne', 'plugin::upload.content-api.destroy',

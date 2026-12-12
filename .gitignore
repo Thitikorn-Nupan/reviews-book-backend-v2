@@ -68,6 +68,7 @@ $RECYCLE.BIN/
 .tmp
 *.log
 *.sql
+!database/seeds/analytics-baseline.mysql.sql
 *.sqlite
 *.sqlite3
 

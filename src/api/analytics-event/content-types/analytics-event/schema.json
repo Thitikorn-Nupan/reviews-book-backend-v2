@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "analytics_events",
+  "info": {
+    "singularName": "analytics-event",
+    "pluralName": "analytics-events",
+    "displayName": "Analytics Event"
+  },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": {
+    "content-manager": { "visible": false },
+    "content-type-builder": { "visible": false }
+  },
+  "indexes": [
+    {
+      "name": "analytics_events_event_unique",
+      "columns": ["event_id"],
+      "type": "unique"
+    },
+    { "name": "analytics_events_received_idx", "columns": ["received_at"] },
+    {
+      "name": "analytics_events_visitor_idx",
+      "columns": ["visitor_id", "received_at"]
+    },
+    {
+      "name": "analytics_events_session_idx",
+      "columns": ["session_id", "received_at"]
+    },
+    { "name": "analytics_events_path_idx", "columns": ["path", "received_at"] }
+  ],
+  "attributes": {
+    "eventId": {
+      "type": "string",
+      "required": true,
+      "unique": true,
+      "maxLength": 36,
+      "private": true
+    },
+    "event": { "type": "enumeration", "enum": ["pageview"], "required": true },
+    "path": { "type": "string", "required": true, "maxLength": 180 },
+    "visitorId": {
+      "type": "string",
+      "required": true,
+      "maxLength": 36,
+      "private": true
+    },
+    "sessionId": {
+      "type": "string",
+      "required": true,
+      "maxLength": 36,
+      "private": true
+    },
+    "receivedAt": { "type": "datetime", "required": true }
+  }
+}
